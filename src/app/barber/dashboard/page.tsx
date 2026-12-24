@@ -630,7 +630,7 @@ export default function BarberDashboardPage() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+      <div className="flex flex-nowrap sm:flex-wrap gap-2 border-b border-white/10 pb-3 overflow-x-auto">
         {tabs.map((item) => {
           const Icon = item.icon;
           const active = tab === item.key;
@@ -639,7 +639,7 @@ export default function BarberDashboardPage() {
               key={item.key}
               type="button"
               onClick={() => setTab(item.key)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer transition-colors whitespace-nowrap ${
                 active
                   ? 'bg-[#d4af37] text-[#08080a]'
                   : 'bg-[#151518] border border-white/10 text-[#d4d1c9] hover:border-[#d4af37]/40'
@@ -882,7 +882,7 @@ export default function BarberDashboardPage() {
             <BarberMap
               pickerPosition={gpsPos}
               onPickPosition={(lat, lng) => setGpsPos([lat, lng])}
-              heightClass="h-[340px]"
+              heightClass="h-[260px] sm:h-[340px]"
             />
             {gpsPos && (
               <p className="text-[11px] font-mono text-[#f0d068]" dir="ltr">

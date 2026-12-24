@@ -415,7 +415,7 @@ export default function BarberPublicProfilePage() {
                     )}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
                     {slots.map((slot) => (
                       <button
                         type="button"

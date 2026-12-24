@@ -176,11 +176,11 @@ export default function ExplorePage() {
             markers={markers}
             userPosition={userPos}
             center={userPos ?? undefined}
-            heightClass="h-[460px]"
+            heightClass="h-[300px] sm:h-[400px] lg:h-[460px]"
           />
         </div>
 
-        <div className="lg:col-span-5 space-y-3 max-h-[460px] overflow-y-auto pe-1">
+        <div className="lg:col-span-5 space-y-3 lg:max-h-[460px] lg:overflow-y-auto lg:pe-1">
           {loading ? (
             <div className="kenzo-card p-6 text-center text-sm text-[#a8a49c]">
               {t.dashboard.loading}

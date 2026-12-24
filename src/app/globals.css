@@ -32,6 +32,8 @@ body {
   background-color: var(--bg-obsidian);
   color: var(--text-primary);
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Custom subtle gold scrollbar */

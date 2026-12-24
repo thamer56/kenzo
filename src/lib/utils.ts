@@ -33,18 +33,24 @@ export function slugify(input: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+export function getSupabasePublicKey(): string | undefined {
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!key || key.includes('YOUR_SUPABASE_')) return undefined;
+  return key;
+}
+
 export function isSupabaseConfigured(): boolean {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  return Boolean(
-    url &&
-      anon &&
-      !url.includes('YOUR_PROJECT_REF') &&
-      !anon.includes('YOUR_SUPABASE_ANON_KEY')
-  );
+  return Boolean(url && !url.includes('YOUR_PROJECT_REF') && getSupabasePublicKey());
 }
 
 export function hasServiceRoleKey(): boolean {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return Boolean(key && !key.includes('YOUR_SUPABASE_SERVICE_ROLE_KEY'));
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+  return Boolean(
+    key &&
+      !key.includes('YOUR_SUPABASE_SERVICE_ROLE_KEY') &&
+      !key.includes('YOUR_SUPABASE_SECRET_KEY')
+  );
 }
