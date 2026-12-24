@@ -27,8 +27,9 @@ export default function LoginPage() {
     setLoading(true);
     setError(null);
     try {
+      const normalizedEmail = email.includes('@') ? email.trim() : `${email.trim().toLowerCase()}@kenzolife.tn`;
       const { data, error: signErr } = await supabase.auth.signInWithPassword({
-        email,
+        email: normalizedEmail,
         password,
       });
       if (signErr) {
@@ -66,9 +67,10 @@ export default function LoginPage() {
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-[#a8a49c]">{t.auth.email}</label>
           <input
-            type="email"
+            type="text"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="email@domain.com / firas"
             className="kenzo-input"
             dir="ltr"
             required
