@@ -317,30 +317,86 @@ export default function BarberDashboardPage() {
     loadAll();
   };
 
+  const reverseGeocodeAndFill = async (lat: number, lng: number) => {
+    setGpsPos([lat, lng]);
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=${locale}`
+      );
+      const data = await res.json();
+      if (data?.display_name) {
+        const addr = data.address || {};
+        const city =
+          addr.city || addr.town || addr.village || addr.municipality || addr.suburb || addr.county || '';
+        const rawState = String(addr.state || addr.region || '').toLowerCase();
+        const matchedRegion = TUNISIA_REGIONS.find(
+          (r) => rawState.includes(r.toLowerCase()) || r.toLowerCase().includes(rawState)
+        );
+        setAddressQuery(data.display_name);
+        setProfileForm((p) => ({
+          ...p,
+          address: data.display_name,
+          city: city || p.city,
+          region: matchedRegion || p.region,
+        }));
+      }
+    } catch {
+      // Keep coordinates even if reverse geocoding is temporarily unavailable
+    }
+  };
+
   const handleDetectLocation = () => {
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition((pos) => {
-      setGpsPos([pos.coords.latitude, pos.coords.longitude]);
-    });
+    if (!navigator.geolocation) {
+      setNotice(locale === 'ar' ? 'المتصفح لا يدعم تحديد الموقع.' : 'Géolocalisation non supportée.');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        reverseGeocodeAndFill(pos.coords.latitude, pos.coords.longitude);
+      },
+      () => {
+        setNotice(
+          locale === 'ar'
+            ? 'يرجى السماح بالوصول إلى الموقع الجغرافي في المتصفح.'
+            : 'Veuillez autoriser la localisation dans votre navigateur.'
+        );
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
   };
 
   const handleSearchAddress = async () => {
     if (!addressQuery.trim()) return;
     try {
       const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(
+        `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&q=${encodeURIComponent(
           `${addressQuery}, Tunisia`
         )}`
       );
       const data = await res.json();
       if (data?.[0]) {
-        setGpsPos([Number(data[0].lat), Number(data[0].lon)]);
-        if (!profileForm.address) {
-          setProfileForm((p) => ({ ...p, address: data[0].display_name }));
-        }
+        const hit = data[0];
+        const lat = Number(hit.lat);
+        const lng = Number(hit.lon);
+        const addr = hit.address || {};
+        const city =
+          addr.city || addr.town || addr.village || addr.municipality || addr.suburb || addr.county || '';
+        const rawState = String(addr.state || addr.region || '').toLowerCase();
+        const matchedRegion = TUNISIA_REGIONS.find(
+          (r) => rawState.includes(r.toLowerCase()) || r.toLowerCase().includes(rawState)
+        );
+        setGpsPos([lat, lng]);
+        setProfileForm((p) => ({
+          ...p,
+          address: hit.display_name || addressQuery,
+          city: city || p.city,
+          region: matchedRegion || p.region,
+        }));
+      } else {
+        setNotice(locale === 'ar' ? 'لم يتم العثور على هذا العنوان.' : 'Adresse introuvable.');
       }
     } catch {
-      setNotice('Address search unavailable.');
+      setNotice(locale === 'ar' ? 'تعذر البحث عن العنوان حالياً.' : 'Recherche d’adresse indisponible.');
     }
   };
 
@@ -881,7 +937,7 @@ export default function BarberDashboardPage() {
             </div>
             <BarberMap
               pickerPosition={gpsPos}
-              onPickPosition={(lat, lng) => setGpsPos([lat, lng])}
+              onPickPosition={(lat, lng) => reverseGeocodeAndFill(lat, lng)}
               heightClass="h-[260px] sm:h-[340px]"
             />
             {gpsPos && (

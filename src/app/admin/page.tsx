@@ -6,6 +6,7 @@ import { Calendar, CheckCircle2, CreditCard, Pencil, Shield, Star, Trash2, Users
 import { useLanguage } from '@/components/providers/LanguageProvider';
 import { SetupBanner } from '@/components/ui/SetupBanner';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { STATUS_LABELS } from '@/lib/i18n/dictionary';
 import { createClient } from '@/lib/supabase/client';
 import { formatMoney, formatTimeShort } from '@/lib/utils';
 import {
@@ -612,14 +613,16 @@ export default function AdminDashboardPage() {
               className="kenzo-input max-w-xs"
             >
               <option value="all">{locale === 'ar' ? 'كل الحالات' : 'Tous les statuts'}</option>
-              <option value="pending">pending</option>
-              <option value="confirmed">confirmed</option>
-              <option value="completed">completed</option>
-              <option value="cancelled_by_client">cancelled_by_client</option>
-              <option value="cancelled_by_barber">cancelled_by_barber</option>
-              <option value="no_show">no_show</option>
+              {(Object.keys(STATUS_LABELS) as Array<keyof typeof STATUS_LABELS>).map((st) => (
+                <option key={st} value={st}>
+                  {locale === 'ar' ? STATUS_LABELS[st].ar : STATUS_LABELS[st].fr}
+                </option>
+              ))}
             </select>
           </div>
+          {filteredAppts.length === 0 ? (
+            <p className="text-sm text-[#76726b] py-4">{t.dashboard.empty}</p>
+          ) : (
           <table className="w-full min-w-[650px] text-sm">
             <thead className="text-xs text-[#a8a49c] border-b border-white/10">
               <tr>
@@ -662,6 +665,7 @@ export default function AdminDashboardPage() {
               })}
             </tbody>
           </table>
+          )}
         </div>
       )}
 
@@ -693,8 +697,10 @@ export default function AdminDashboardPage() {
                   className="kenzo-input mt-1"
                 >
                   {(Object.keys(SUBSCRIPTION_PLANS) as SubscriptionPlanCode[]).map((code) => (
-                    <option key={code} value={code}>
-                      {SUBSCRIPTION_PLANS[code].labelFr} — {SUBSCRIPTION_PLANS[code].priceTnd} DT
+                    <option key={code} value={code} dir="ltr">
+                      {locale === 'ar'
+                        ? `${SUBSCRIPTION_PLANS[code].months} أشهر — ${SUBSCRIPTION_PLANS[code].priceTnd} د.ت`
+                        : `${SUBSCRIPTION_PLANS[code].labelFr} — ${SUBSCRIPTION_PLANS[code].priceTnd} DT`}
                     </option>
                   ))}
                 </select>
@@ -778,7 +784,11 @@ export default function AdminDashboardPage() {
 
       {/* Edit User Modal */}
       {editingUser && (
-        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+        >
           <form onSubmit={handleSaveUser} className="kenzo-card p-6 w-full max-w-lg space-y-3 max-h-[90vh] overflow-y-auto">
             <h3 className="font-bold text-lg">
               {locale === 'ar' ? 'تعديل الحساب' : 'Modifier le compte'}
@@ -871,7 +881,7 @@ export default function AdminDashboardPage() {
                 type="password"
                 value={editForm.new_password}
                 onChange={(e) => setEditForm((f) => ({ ...f, new_password: e.target.value }))}
-                placeholder="Min 6 caractères"
+                placeholder={locale === 'ar' ? '6 أحرف على الأقل' : 'Min 6 caractères'}
                 minLength={6}
                 className="kenzo-input"
                 dir="ltr"
