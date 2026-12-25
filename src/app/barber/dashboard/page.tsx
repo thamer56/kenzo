@@ -910,33 +910,48 @@ export default function BarberDashboardPage() {
                 </button>
               ))}
             </div>
-            <div className="grid gap-3 sm:grid-cols-4">
-              <input
-                value={newSvc.name}
-                onChange={(e) => setNewSvc((s) => ({ ...s, name: e.target.value }))}
-                placeholder={locale === 'ar' ? 'الخدمة (مثال: Dégradé)' : 'Service (ex: Dégradé)'}
-                className="kenzo-input sm:col-span-2"
-                required
-              />
-              <input
-                type="number"
-                step="0.5"
-                min="0"
-                value={newSvc.price}
-                onChange={(e) => setNewSvc((s) => ({ ...s, price: e.target.value }))}
-                placeholder="DT"
-                className="kenzo-input"
-                required
-              />
-              <input
-                type="number"
-                min="5"
-                value={newSvc.duration}
-                onChange={(e) => setNewSvc((s) => ({ ...s, duration: e.target.value }))}
-                placeholder="min"
-                className="kenzo-input"
-                required
-              />
+            <div className="grid gap-3 sm:grid-cols-4 items-end">
+              <div className="sm:col-span-2 space-y-1">
+                <label className="block text-xs font-bold text-[#a8a49c]">
+                  {locale === 'ar' ? 'اسم الخدمة' : 'Nom du service'}
+                </label>
+                <input
+                  value={newSvc.name}
+                  onChange={(e) => setNewSvc((s) => ({ ...s, name: e.target.value }))}
+                  placeholder={locale === 'ar' ? 'مثال: Dégradé' : 'Ex: Dégradé'}
+                  className="kenzo-input"
+                  required
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block text-xs font-bold text-[#a8a49c]">
+                  {locale === 'ar' ? 'سعر الخدمة (DT)' : 'Prix du service (DT)'}
+                </label>
+                <input
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  value={newSvc.price}
+                  onChange={(e) => setNewSvc((s) => ({ ...s, price: e.target.value }))}
+                  placeholder={locale === 'ar' ? 'السعر بـ DT' : 'Prix en DT'}
+                  className="kenzo-input"
+                  required
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block text-xs font-bold text-[#a8a49c]">
+                  {locale === 'ar' ? 'المدة المخصّصة للخدمة (دقائق)' : 'Temps réservé au service (min)'}
+                </label>
+                <input
+                  type="number"
+                  min="5"
+                  value={newSvc.duration}
+                  onChange={(e) => setNewSvc((s) => ({ ...s, duration: e.target.value }))}
+                  placeholder={locale === 'ar' ? 'بالدقائق (مثال: 30)' : 'Minutes (ex: 30)'}
+                  className="kenzo-input"
+                  required
+                />
+              </div>
             </div>
             <button type="submit" className="gold-btn rounded-xl px-5 py-2 text-xs inline-flex items-center gap-1 cursor-pointer">
               <Plus className="h-3.5 w-3.5" />
@@ -1328,6 +1343,18 @@ export default function BarberDashboardPage() {
       {/* TAB: SUBSCRIPTION */}
       {tab === 'subscription' && (
         <div className="space-y-5">
+          <div className="rounded-xl border border-[#d4af37]/40 bg-[#d4af37]/10 p-4 text-sm text-[#f0d068]">
+            <p className="font-bold">
+              {locale === 'ar'
+                ? 'طريقة دفع الاشتراك: يداً بيد مباشرة مع الإدارة (Admin)'
+                : 'Paiement de l’abonnement : main à main avec l’administrateur'}
+            </p>
+            <p className="text-xs text-[#d4d1c9] mt-1">
+              {locale === 'ar'
+                ? 'بعد الاتفاق والدفع يداً بيد، تقوم الإدارة بتفعيل أو تمديد اشتراكك فوراً من لوحة التحكم.'
+                : 'Après le règlement main à main, l’administrateur active ou prolonge immédiatement votre forfait.'}
+            </p>
+          </div>
           <div className="grid gap-4 sm:grid-cols-3">
             {(Object.keys(SUBSCRIPTION_PLANS) as Array<keyof typeof SUBSCRIPTION_PLANS>).map((code) => {
               const p = SUBSCRIPTION_PLANS[code];
@@ -1338,7 +1365,9 @@ export default function BarberDashboardPage() {
                     {p.priceTnd} DT
                   </p>
                   <p className="text-[11px] text-[#a8a49c]">
-                    {locale === 'ar' ? 'التفعيل عبر الإدارة (دفع إلكتروني قريباً)' : 'Activation par admin (paiement en ligne prévu)'}
+                    {locale === 'ar'
+                      ? 'الدفع والتفعيل يداً بيد مع الإدارة (دفع إلكتروني قريباً)'
+                      : 'Paiement et activation main à main avec l’admin (en ligne prévu)'}
                   </p>
                 </div>
               );
