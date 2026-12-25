@@ -20,7 +20,6 @@ import { useLanguage } from '@/components/providers/LanguageProvider';
 import { getDirectionsUrl } from '@/lib/geo';
 import { createClient } from '@/lib/supabase/client';
 import { formatMoney } from '@/lib/utils';
-import { buildWhatsAppShareUrl } from '@/lib/whatsapp';
 import type { Barber, Review, Service } from '@/types/database';
 
 interface SlotOption {
@@ -314,24 +313,9 @@ export default function BarberPublicProfilePage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={buildWhatsAppShareUrl(
-                    barber.whatsapp_number || barber.phone,
-                    locale === 'ar'
-                      ? `مرحباً ${barber.salon_name || barber.display_name}، قمت بحجز موعد جديد عبر KENZO Life:\nالخدمة: ${confirmation.serviceName}\nالتاريخ: ${confirmation.date}\nالوقت: ${confirmation.time}\nرقم الحجز: ${confirmation.referenceCode}\nالسعر: ${formatMoney(confirmation.price, locale)}`
-                      : `Bonjour ${barber.salon_name || barber.display_name}, j’ai réservé sur KENZO Life :\nService : ${confirmation.serviceName}\nDate : ${confirmation.date}\nHeure : ${confirmation.time}\nRéf : ${confirmation.referenceCode}\nPrix : ${formatMoney(confirmation.price, locale)}`
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-[#08080a] hover:bg-emerald-400 transition-colors"
-                >
-                  {locale === 'ar' ? 'إرسال التأكيد عبر WhatsApp' : 'Envoyer sur WhatsApp'}
-                </a>
-                <Link href="/track" className="inline-block text-xs font-bold text-[#f0d068] underline">
-                  {t.nav.track} →
-                </Link>
-              </div>
+              <Link href="/track" className="inline-block text-xs font-bold text-[#f0d068] underline">
+                {t.nav.track} →
+              </Link>
             </div>
           ) : (
             <form onSubmit={handleBook} className="kenzo-card p-6 space-y-5">
@@ -519,16 +503,6 @@ export default function BarberPublicProfilePage() {
                 placeholder={t.barberProfile.notes}
                 className="kenzo-input"
               />
-
-              <label className="flex items-start gap-2.5 text-xs text-[#d4d1c9] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={whatsappOptIn}
-                  onChange={(e) => setWhatsappOptIn(e.target.checked)}
-                  className="mt-0.5 accent-[#d4af37]"
-                />
-                <span>{t.barberProfile.whatsappOptIn}</span>
-              </label>
 
               {bookingError && (
                 <p className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-3 text-xs text-rose-200">

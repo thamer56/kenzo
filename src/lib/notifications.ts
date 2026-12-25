@@ -1,5 +1,4 @@
 import { createServiceRoleClient } from '@/lib/supabase/server';
-import { sendWhatsAppTemplate } from '@/lib/whatsapp';
 
 interface DispatchNotificationParams {
   recipientProfileId?: string | null;
@@ -52,27 +51,6 @@ export async function dispatchNotification(params: DispatchNotificationParams) {
     recipient: params.recipientProfileId || params.recipientPhone || 'barber',
     status: 'delivered',
   });
-
-  if (params.whatsapp && params.recipientPhone) {
-    const waResult = await sendWhatsAppTemplate({
-      toPhone: params.recipientPhone,
-      templateName: params.whatsapp.templateName,
-      languageCode: params.whatsapp.languageCode ?? 'ar',
-      bodyParameters: params.whatsapp.bodyParameters,
-      optIn: params.whatsapp.optIn,
-    });
-
-    await admin.from('notification_logs').insert({
-      notification_id: notificationId,
-      appointment_id: params.appointmentId ?? null,
-      channel: 'whatsapp',
-      template_name: params.whatsapp.templateName,
-      recipient: params.recipientPhone,
-      status: waResult.status,
-      provider_message_id: waResult.providerMessageId ?? null,
-      error_message: waResult.errorMessage ?? null,
-    });
-  }
 
   return { ok: true as const, notificationId };
 }

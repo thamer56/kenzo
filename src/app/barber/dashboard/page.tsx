@@ -27,7 +27,6 @@ import { DAY_NAMES } from '@/lib/i18n/dictionary';
 import { compressImageFile } from '@/lib/image-compress';
 import { createClient } from '@/lib/supabase/client';
 import { formatMoney, formatTimeShort } from '@/lib/utils';
-import { buildWhatsAppShareUrl } from '@/lib/whatsapp';
 import {
   SUBSCRIPTION_PLANS,
   TECHNICAL_SERVICE_PRESETS,
@@ -795,19 +794,6 @@ export default function BarberDashboardPage() {
                             {t.dashboard.markPaid}
                           </button>
                         )}
-                        <a
-                          href={buildWhatsAppShareUrl(
-                            a.client_phone_snapshot,
-                            locale === 'ar'
-                              ? `مرحباً ${a.client_name_snapshot}، تذكير/تأكيد بموعدك في ${barber.salon_name || barber.display_name} (${a.service_name_snapshot}) يوم ${a.appointment_date} على الساعة ${formatTimeShort(a.start_time)} — رقم الحجز: ${a.reference_code}`
-                              : `Bonjour ${a.client_name_snapshot}, confirmation/rappel de votre rendez-vous chez ${barber.salon_name || barber.display_name} (${a.service_name_snapshot}) le ${a.appointment_date} à ${formatTimeShort(a.start_time)} — Réf : ${a.reference_code}`
-                          )}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 px-2.5 py-1 text-[11px] font-bold hover:bg-emerald-500/30"
-                        >
-                          WhatsApp
-                        </a>
                       </div>
                     </td>
                   </tr>
