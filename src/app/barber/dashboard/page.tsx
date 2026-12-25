@@ -1410,8 +1410,16 @@ export default function BarberDashboardPage() {
             </p>
             <p className="text-xs text-[#d4d1c9] mt-1">
               {locale === 'ar'
-                ? 'بعد الاتفاق والدفع يداً بيد، تقوم الإدارة بتفعيل أو تمديد اشتراكك فوراً من لوحة التحكم.'
-                : 'Après le règlement main à main, l’administrateur active ou prolonge immédiatement votre forfait.'}
+                ? 'للدفع يداً بيد وتفعيل أو تمديد الاشتراك، يُرجى الاتصال بالمدير: '
+                : 'Pour payer main à main et activer/prolonger votre forfait, contactez l’admin : '}
+              <strong className="text-[#f0d068]">Firas Habbechi</strong> —{' '}
+              <a
+                href="tel:20129303"
+                className="font-mono font-bold text-[#f0d068] underline"
+                dir="ltr"
+              >
+                20129303
+              </a>
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
