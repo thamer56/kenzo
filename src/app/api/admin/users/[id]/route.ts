@@ -130,6 +130,18 @@ export async function DELETE(
     return NextResponse.json({ error: 'You cannot delete your own admin account.' }, { status: 400 });
   }
 
+  // Clean up RESTRICT foreign keys (appointments & owned salons) before deleting auth user
+  const { data: barberRow } = await admin
+    .from('barbers')
+    .select('id')
+    .eq('profile_id', id)
+    .maybeSingle();
+
+  if (barberRow?.id) {
+    await admin.from('appointments').delete().eq('barber_id', barberRow.id);
+  }
+  await admin.from('salons').delete().eq('owner_id', id);
+
   const { error } = await admin.auth.admin.deleteUser(id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
