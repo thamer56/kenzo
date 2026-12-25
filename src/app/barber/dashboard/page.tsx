@@ -311,6 +311,9 @@ export default function BarberDashboardPage() {
         },
         { onConflict: 'barber_id' }
       );
+      if (barber.is_validated) {
+        await supabase.from('barbers').update({ is_published: true }).eq('id', barber.id);
+      }
     }
 
     setNotice(t.dashboard.saved);

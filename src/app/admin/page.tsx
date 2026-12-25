@@ -296,6 +296,18 @@ export default function AdminDashboardPage() {
       paid_at: new Date().toISOString(),
     });
 
+    // Auto-validate & publish if barber profile is complete
+    const targetBarber = barbers.find((b) => b.id === subBarberId);
+    if (targetBarber) {
+      await supabase
+        .from('barbers')
+        .update({
+          is_validated: true,
+          is_published: targetBarber.is_profile_complete,
+        })
+        .eq('id', subBarberId);
+    }
+
     setMessage(
       subFree
         ? locale === 'ar'

@@ -133,9 +133,12 @@ BEGIN
     v_has_location
   );
 
-  -- Cannot be published if required fields are incomplete or admin has not validated
+  -- Cannot be published if required fields are incomplete or admin has not validated;
+  -- automatically publish once BOTH are true.
   IF NOT NEW.is_profile_complete OR NOT NEW.is_validated THEN
     NEW.is_published := FALSE;
+  ELSE
+    NEW.is_published := TRUE;
   END IF;
 
   RETURN NEW;
