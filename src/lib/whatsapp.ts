@@ -26,6 +26,15 @@ function normalizeWhatsAppRecipient(phone: string): string {
   return digits;
 }
 
+/**
+ * Builds a free, zero-setup wa.me deep link with a pre-filled confirmation message.
+ * Works immediately on mobile and desktop without Meta Business API registration.
+ */
+export function buildWhatsAppShareUrl(phone: string, message: string): string {
+  const to = normalizeWhatsAppRecipient(phone);
+  return `https://wa.me/${to}?text=${encodeURIComponent(message)}`;
+}
+
 export async function sendWhatsAppTemplate(params: WhatsAppSendParams): Promise<WhatsAppSendResult> {
   if (!params.optIn) {
     return { status: 'skipped', errorMessage: 'Client did not opt in to WhatsApp messages.' };
